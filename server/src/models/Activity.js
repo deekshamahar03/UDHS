@@ -7,6 +7,7 @@ const activityActions = [
   'handover_submitted',
   'handover_accepted',
   'handover_rejected',
+  'handover_completed',
   'handover_deleted',
   'task_created',
   'task_updated',

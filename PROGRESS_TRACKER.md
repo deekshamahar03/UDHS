@@ -3,9 +3,9 @@
 > The agent MUST update this file after every completed task. Format: `- [x] Task — YYYY-MM-DD — files touched — notes`.
 > Status legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked
 
-**Current phase:** Phase 3
+**Current phase:** Phase 4
 **Last updated:** 2026-12-07
-**Next action:** Build Handover, Notification models and access/activity/notification services, then implement handover APIs.
+**Next action:** Implement task model, validation, access-aware task APIs, notifications, and handover completion rules.
 
 ## Phase overview
 | # | Phase | Status |
@@ -13,8 +13,8 @@
 | 0 | Prerequisites & project scaffolding | ✅ |
 | 1 | Backend foundation (server, DB, middleware, utils) | ✅ |
 | 2 | Authentication & users | ✅ |
-| 3 | Organizations + Handover APIs | 🟡 |
-| 4 | Task APIs | ⬜ |
+| 3 | Organizations + Handover APIs | ✅ |
+| 4 | Task APIs | 🟡 |
 | 5 | Document/Knowledge APIs + uploads | ⬜ |
 | 6 | Completeness engine, notifications, activities, dashboard, cron | ⬜ |
 | 7 | Admin APIs + seed script | ⬜ |
@@ -56,10 +56,12 @@
 **Phase 2 acceptance:** API checks passed for registration, duplicate email, generic failed login, unauthenticated access, protected profile, password changes, user search, organization permissions, activity records, and password redaction. All 27 backend JavaScript files pass `node --check`; `npm audit` reports zero vulnerabilities. — 2026-12-07
 
 ## Phase 3 — Handovers
-- [ ] Models: `Handover`, `Activity`, `Notification` (needed by services)
-- [ ] `services/access.service.js`, `activity.service.js`, `notification.service.js`
-- [ ] Handover validators, controller (CRUD, submit, review, complete), routes
+- [x] Models: `Handover`, `Activity`, `Notification` (Activity was introduced in Phase 2 for auth audit events) — 2026-12-07 — `server/src/models/Handover.js`, `server/src/models/Activity.js`, `server/src/models/Notification.js`.
+- [x] `services/access.service.js`, `activity.service.js`, `notification.service.js` — 2026-12-07 — `server/src/services/` — Central access decisions and audit/notification creation.
+- [x] Handover validators, controllers (CRUD, submit, review, complete), routes — 2026-12-07 — `server/src/validators/handover.validator.js`, `server/src/controllers/handover*.controller.js`, `server/src/routes/handover.routes.js`, `server/src/routes/index.js` — Lifecycle and role checks passed.
 **Acceptance:** TESTING.md "Handovers" passes.
+
+**Phase 3 acceptance:** Tested draft creation/listing, access isolation, missing-successor submission failure, submit notification, non-successor review denial, rejection comment requirement, reject/edit/resubmit/accept/complete transitions, and Activity records. All 35 backend source files pass `node --check`; npm audit is clean. — 2026-12-07
 
 ## Phase 4 — Tasks
 - [ ] Model `Task`; validators; controller; routes (`/handovers/:id/tasks`, `/tasks/:id`, `/tasks/my`)
@@ -126,9 +128,11 @@
 | 2026-12-07 | Use node-cron 4 instead of 3 | node-cron 3 pulls a moderate uuid security advisory; node-cron 4 retains the required scheduling API. |
 | 2026-12-07 | Add `organization.validator.js` to the documented server structure | Organization create/update endpoints need resource-specific input validation without mixing it into unrelated validators. |
 | 2026-12-07 | Implement the Activity model/service in Phase 2 as a shared prerequisite | The documented auth and organization endpoints must log mutations before Phase 3 uses the same service for handovers. Added explicit action values to `DATABASE_SCHEMA.md`. |
+| 2026-12-07 | Add `handover_completed` as an Activity action | Completion is a distinct lifecycle event and needs an accurate audit record. |
+| 2026-12-07 | Split lifecycle handlers into `handoverLifecycle.controller.js` | Keep controller files readable and within the project’s approximate 300-line guideline. |
 
 ## Known Issues / Blockers
-(none yet)
+- `GET /handovers/:id` still needs the task summary, documents, task progress, and live completeness payload; integrate these as Task/Document/Completeness phases are completed.
 
 ## Session Log
 (Agent appends: date — what was done — what's next)
