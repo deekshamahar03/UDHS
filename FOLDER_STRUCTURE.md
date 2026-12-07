@@ -88,12 +88,14 @@ udhs/
     ├── package.json
     ├── .env.example
     ├── index.html
+    ├── vercel.json               # SPA route fallback for Vercel
     ├── vite.config.js
     ├── tailwind.config.js
     ├── postcss.config.js
     ├── public/
     │   ├── dashboard-preview.png
-    │   └── favicon.svg
+    │   ├── favicon.svg
+    │   └── _redirects           # SPA route fallback for Netlify
     └── src/
         ├── main.jsx
         ├── App.jsx               # router definition

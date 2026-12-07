@@ -5,7 +5,7 @@
 
 **Current phase:** Phase 16
 **Last updated:** 2026-12-07
-**Next action:** Wait for the owner's confirmation of local testing before starting production preparation or deployment.
+**Next action:** Ask whether to migrate uploads to Cloudinary; then guide the owner through GitHub, Atlas, Render, and Vercel.
 
 ## Phase overview
 | # | Phase | Status |
@@ -134,7 +134,11 @@
 ## Phase 16 — Docs & deploy
 - [x] README with dashboard screenshot, features, Windows local setup, demo logins, architecture summary, and project report notes — 2026-12-07 — `README.md`, `client/public/dashboard-preview.png`, `FOLDER_STRUCTURE.md`.
 - [x] Document verified local setup, MongoDB health check, seed warning, and deployment gate — 2026-12-07 — `SETUP_AND_DEPLOYMENT.md`.
-- [ ] Production preparation and click-by-click deployment — Waiting for owner confirmation that local testing is acceptable; do not begin deployment before approval.
+- [x] Require production database/CORS settings instead of local defaults — 2026-12-07 — `server/src/config/env.js` — Production rejects local MongoDB and localhost frontend origins.
+- [x] Add Vercel and Netlify SPA rewrites — 2026-12-07 — `client/vercel.json`, `client/public/_redirects` — Vercel JSON parsed; Netlify rule was copied into the production build.
+- [x] Verify production startup/error handling and update provider instructions — 2026-12-07 — `server/src/config/env.js`, `SETUP_AND_DEPLOYMENT.md` — `npm start` health check passed; production stack suppression and CORS origin were tested.
+- [ ] Decide whether to migrate uploads from local disk — requires separate owner approval; no storage provider change yet.
+**Production readiness acceptance:** Production environment validation, CORS restriction, stack suppression, `npm start`, Vercel rewrite, Netlify redirect, and frontend build checks passed. — 2026-12-07
 
 ## Phase 17 — Stretch (only if all above ✅)
 - [ ] 30/60/90-day follow-ups · [ ] Q&A thread · [ ] PDF export · [ ] Email notifications
@@ -161,6 +165,7 @@
 | 2026-12-07 | Add admin-specific validation and user create/delete Activity actions | Keep admin request rules isolated and retain accurate audit events for admin-managed accounts. |
 | 2026-12-07 | Define admin list/overview response shapes and last-active-admin protection | The admin endpoints were named but their aggregation/list response details and protection against removing the final active administrator needed to be explicit. |
 | 2026-12-07 | Upgrade React Router to v7 and require Node.js 20+ | React Router v6 had unresolved moderate/high npm audit advisories; the available patched release requires Node.js 20+. The user approved updating the stack documentation before implementation. |
+| 2026-12-07 | Require explicit `MONGO_URI` and `CLIENT_URL` in production | Prevent a production service from silently using a local database URI or allowing only the development frontend origin. |
 
 ## Known Issues / Blockers
 - Local app, demo data, and frontend verification are complete. Production preparation and deployment are intentionally deferred until the owner confirms the local test results.
@@ -171,3 +176,4 @@
 - 2026-12-07 — Completed Phase 7 admin APIs and seed data; verified all demo accounts and admin permissions. Next: Phase 8 frontend foundation.
 - 2026-12-07 — Completed frontend Phases 8–15; verified responsive views and the Rahul → Anita → admin → Karthik demo, then reseeded the local database. Next: finish local documentation and request confirmation before deployment.
 - 2026-12-07 — Updated README and local setup instructions with the verified Windows commands, demo accounts, architecture/report notes, and dashboard screenshot. Deployment remains paused pending owner confirmation.
+- 2026-12-07 — Owner confirmed local testing. Added production environment guards and Vercel/Netlify SPA fallbacks; verified production CORS, error responses, `npm start`, and frontend build. Next: get separate approval on persistent upload storage before provider setup.
