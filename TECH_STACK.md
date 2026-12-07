@@ -5,6 +5,7 @@ Use **exactly** these. Do not swap libraries without logging a decision.
 ## Runtime
 - Node.js 18+ LTS (20 recommended), npm 9+
 - MongoDB: local Community Server **or** MongoDB Atlas free tier
+- Keep backend dependency major versions compatible with Node.js 18; prefer Mongoose 8 and dotenv 16. Use node-cron 4 to avoid the vulnerable uuid dependency in node-cron 3.
 
 ## Frontend (`/client`)
 | Purpose | Library |

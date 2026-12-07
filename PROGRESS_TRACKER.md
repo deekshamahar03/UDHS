@@ -3,16 +3,16 @@
 > The agent MUST update this file after every completed task. Format: `- [x] Task — YYYY-MM-DD — files touched — notes`.
 > Status legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked
 
-**Current phase:** Phase 1
+**Current phase:** Phase 2
 **Last updated:** 2026-12-07
-**Next action:** Build the backend foundation and verify MongoDB connection plus `/api/health`.
+**Next action:** Implement authentication, user and organization models, and their documented APIs.
 
 ## Phase overview
 | # | Phase | Status |
 |---|---|---|
 | 0 | Prerequisites & project scaffolding | ✅ |
-| 1 | Backend foundation (server, DB, middleware, utils) | 🟡 |
-| 2 | Authentication & users | ⬜ |
+| 1 | Backend foundation (server, DB, middleware, utils) | ✅ |
+| 2 | Authentication & users | 🟡 |
 | 3 | Organizations + Handover APIs | ⬜ |
 | 4 | Task APIs | ⬜ |
 | 5 | Document/Knowledge APIs + uploads | ⬜ |
@@ -36,12 +36,14 @@
 **Acceptance:** tree matches docs.
 
 ## Phase 1 — Backend foundation
-- [ ] `npm init`, install deps (TECH_STACK.md), scripts, `.env.example`, `.env`
-- [ ] `config/env.js`, `config/db.js`
-- [ ] `utils/ApiError.js`, `asyncHandler.js`, `generateToken.js`, `constants.js`
-- [ ] `middleware/errorHandler.js`, `notFound.js`, `validate.js`
-- [ ] `app.js` (helmet, cors, json, sanitize, morgan, rate limit, `/api/health`), `server.js`
+- [x] `npm init`, install deps (TECH_STACK.md), scripts, `.env.example`, `.env` — 2026-12-07 — `server/package.json`, `server/package-lock.json`, `server/.env.example`, `server/.env` — `.env` is ignored; dependency audit reports no vulnerabilities.
+- [x] `config/env.js`, `config/db.js` — 2026-12-07 — `server/src/config/env.js`, `server/src/config/db.js` — MongoDB connection confirmed.
+- [x] `utils/ApiError.js`, `asyncHandler.js`, `generateToken.js`, `constants.js` — 2026-12-07 — `server/src/utils/` — Shared response/error primitives created.
+- [x] `middleware/errorHandler.js`, `notFound.js`, `validate.js` — 2026-12-07 — `server/src/middleware/` — 404 and validation response format verified.
+- [x] `app.js` (helmet, cors, json, sanitize, morgan, rate limit, `/api/health`), `server.js` — 2026-12-07 — `server/src/app.js`, `server/src/server.js` — Server started; health returned `{success:true,status:"ok"}`; 11 JavaScript files passed `node --check`.
 **Acceptance:** server starts, Mongo connects, `/api/health` ok.
+
+**Phase 1 acceptance:** `npm run dev` connected to local MongoDB; health endpoint returned ok; `npm audit` and `npm audit --omit=dev` report zero vulnerabilities. — 2026-12-07
 
 ## Phase 2 — Auth & users
 - [ ] Models: `User`, `Organization`
@@ -117,6 +119,8 @@
 | — | Use `bcryptjs` instead of `bcrypt` | Avoid native build errors on Windows |
 | — | Tailwind v3.4 | Simpler setup than v4 for beginners |
 | 2026-12-07 | Use the current project folder as the root instead of creating a nested `udhs/` folder | Project documents are already in the current folder and the user explicitly requested no nested duplicate. |
+| 2026-12-07 | Pin backend dependency majors compatible with Node.js 18 | Latest Mongoose and dotenv majors require newer Node versions than the documented minimum. |
+| 2026-12-07 | Use node-cron 4 instead of 3 | node-cron 3 pulls a moderate uuid security advisory; node-cron 4 retains the required scheduling API. |
 
 ## Known Issues / Blockers
 (none yet)
