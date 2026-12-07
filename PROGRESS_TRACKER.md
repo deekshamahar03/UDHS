@@ -3,9 +3,9 @@
 > The agent MUST update this file after every completed task. Format: `- [x] Task — YYYY-MM-DD — files touched — notes`.
 > Status legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked
 
-**Current phase:** Phase 8
+**Current phase:** Phase 16
 **Last updated:** 2026-12-07
-**Next action:** Build the Vite/Tailwind frontend foundation and shared authenticated app shell.
+**Next action:** Wait for the owner's confirmation of local testing before starting production preparation or deployment.
 
 ## Phase overview
 | # | Phase | Status |
@@ -18,15 +18,15 @@
 | 5 | Document/Knowledge APIs + uploads | ✅ |
 | 6 | Completeness engine, notifications, activities, dashboard, cron | ✅ |
 | 7 | Admin APIs + seed script | ✅ |
-| 8 | Frontend foundation (Vite, Tailwind, router, axios, auth context, UI kit) | ⬜ |
-| 9 | Landing page + Login/Register | ⬜ |
-| 10 | Dashboard layout + Dashboard page | ⬜ |
-| 11 | Handover pages (list, wizard create/edit, detail, review) | ⬜ |
-| 12 | Tasks, Knowledge Base, Notifications, Profile pages | ⬜ |
-| 13 | Admin panel pages | ⬜ |
-| 14 | Polish: responsive, states, accessibility, animations | ⬜ |
-| 15 | Full testing & bug fixing (TESTING.md) | ⬜ |
-| 16 | README, docs, deployment | ⬜ |
+| 8 | Frontend foundation (Vite, Tailwind, router, axios, auth context, UI kit) | ✅ |
+| 9 | Landing page + Login/Register | ✅ |
+| 10 | Dashboard layout + Dashboard page | ✅ |
+| 11 | Handover pages (list, wizard create/edit, detail, review) | ✅ |
+| 12 | Tasks, Knowledge Base, Notifications, Profile pages | ✅ |
+| 13 | Admin panel pages | ✅ |
+| 14 | Polish: responsive, states, accessibility, animations | ✅ |
+| 15 | Full testing & bug fixing (TESTING.md) | ✅ |
+| 16 | README, docs, deployment | 🟡 |
 | 17 | Stretch features (optional) | ⬜ |
 
 ## Phase 0 — Scaffolding
@@ -96,34 +96,45 @@
 **Phase 7 acceptance:** `npm run seed` completed and printed all seven demo accounts; all seven logins worked with `Password@123` and responses omitted passwords. Seed counts and handover scores matched the documented intent (93 high, 37 low, 70 medium). Admin API checks passed for role protection (member/manager 403), overview counts and 14-day chart, filtered lists, user create/duplicate/update/deactivate/reactivate/delete, deactivated login rejection, last-admin and self-delete protection, and handover cascade deletion. All 56 backend JavaScript files passed `node --check`; `npm audit --omit=dev` reported zero vulnerabilities. The database was reseeded after tests to restore the clean demo state. — 2026-12-07
 
 ## Phase 8 — Frontend foundation
-- [ ] Vite + Tailwind config (design tokens from UI_UX.md), Inter font
-- [ ] `api/axios.js` + all api files; `AuthContext`; route guards; `App.jsx` router
-- [ ] UI kit components (Button, Input, Card, Modal, Badge, ProgressBar, ScoreRing, Spinner, EmptyState, ConfirmDialog, Tabs, DataTable, Pagination, StatCard, Alert)
-- [ ] `DashboardLayout` (Sidebar, Topbar, NotificationBell)
+- [x] Resolve React Router dependency advisories by upgrading the documented stack to v7 and Node.js 20+ — 2026-12-07 — `TECH_STACK.md`, `PROGRESS_TRACKER.md` — User approved the major-version and runtime-baseline update.
+- [x] Vite + Tailwind config (design tokens from UI_UX.md), Inter font, local API proxy, and favicon — 2026-12-07 — `client/index.html`, `client/vite.config.js`, `client/tailwind.config.js`, `client/src/index.css`, `client/public/favicon.svg`.
+- [x] API modules, AuthContext, route guards, lazy route tree, and UI kit — 2026-12-07 — `client/src/api/`, `client/src/context/`, `client/src/routes/`, `client/src/App.jsx`, `client/src/components/ui/`.
+- [x] Responsive dashboard shell and shared navigation components — 2026-12-07 — `client/src/layouts/`, `client/src/components/layout/` — Tablet icon rail implemented; mobile drawer and desktop sidebar verified.
+**Acceptance:** Production build succeeds and frontend dependency audit is clean.
+**Phase 8 acceptance:** `npm run build` succeeded; `npm audit` reported zero vulnerabilities. — 2026-12-07
 
 ## Phase 9 — Landing + auth pages
-- [ ] Landing sections; Login; Register; redirect logic
+- [x] Landing sections; Login; Register; redirect logic — 2026-12-07 — `client/src/pages/Landing.jsx`, `Login.jsx`, `Register.jsx`, `client/src/components/landing/` — Browser-tested seeded login, logout, and successful new account registration through the API.
+**Phase 9 acceptance:** Landing, login, registration, and logout flow verified in the browser. — 2026-12-07
 
 ## Phase 10 — Dashboard
-- [ ] StatCards, charts, alerts, activities, deadlines wired to `/dashboard/stats`
+- [x] StatCards, charts, alerts, activities, deadlines wired to `/dashboard/stats` — 2026-12-07 — `client/src/pages/Dashboard.jsx`, `client/src/components/ui/StatCard.jsx` — Real seeded metrics, charts, low-completeness warnings, activity, and deadlines rendered.
+**Phase 10 acceptance:** Browser dashboard data matched the seeded API response and all chart sections rendered. — 2026-12-07
 
 ## Phase 11 — Handover pages
-- [ ] List; Wizard create/edit with live completeness; Detail with tabs; review modal; submit/delete
+- [x] List; seven-step wizard create/edit with completeness; detail tabs; review; submit/delete — 2026-12-07 — `client/src/pages/HandoverList.jsx`, `client/src/pages/HandoverDetail.jsx`, `client/src/components/handover/`, `client/src/components/document/DocumentList.jsx` — Browser E2E created an 80% complete handover, uploaded/downloaded a PDF, submitted it, and recorded successor acceptance.
+**Phase 11 acceptance:** Rahul → Anita handover persisted responsibilities, task, contact, dependency, notes, and PDF; Anita accepted with a comment. — 2026-12-07
 
 ## Phase 12 — Other user pages
-- [ ] My Tasks; Knowledge Base; Notifications; Profile; 404
+- [x] My Tasks; Knowledge Base; Notifications; Profile; 404 — 2026-12-07 — `client/src/pages/MyTasks.jsx`, `KnowledgeBase.jsx`, `Notifications.jsx`, `Profile.jsx`, `NotFound.jsx` — Routes, empty/success states, profile update, notification navigation, and task status update verified.
+**Phase 12 acceptance:** Browser-tested user pages, profile save, authenticated document download, notification navigation, and task status update. — 2026-12-07
 
 ## Phase 13 — Admin pages
-- [ ] Overview; Users (CRUD, roles); Handovers; Activity
+- [x] Overview; Users (CRUD, roles); Handovers; Activity — 2026-12-07 — `client/src/pages/admin/` — Admin pages rendered; role update and corresponding activity record verified, then demo role restored.
+**Phase 13 acceptance:** Admin overview, user-management modal, all handovers, and activity log rendered with seeded data; role change was audited. — 2026-12-07
 
 ## Phase 14 — Polish
-- [ ] Responsive check 375/768/1280; skeletons; toasts; a11y; animations
+- [x] Responsive check 375/768/1280; loading/error/empty states; toasts; keyboard-accessible controls; reduced-motion support — 2026-12-07 — `client/src/components/layout/`, `client/src/components/ui/`, `client/src/layouts/DashboardLayout.jsx`, `client/src/pages/Dashboard.jsx` — Fixed mobile dashboard overflow with `min-w-0` cards and added the specified tablet icon rail.
+**Phase 14 acceptance:** Verified mobile drawer/table behavior at 375px, icon rail at 768px, full sidebar at 1280px, no document overflow at tested widths, and modal Escape/focus-wrap behavior. Browser console and request-failure checks were clean. — 2026-12-07
 
 ## Phase 15 — Testing
-- [ ] Run full TESTING.md and E2E script; fix all bugs
+- [x] Run full TESTING.md and E2E script; fix all bugs — 2026-12-07 — frontend pages/components, `client/src/components/layout/Sidebar.jsx`, `client/src/components/ui/Card.jsx` — Completed Rahul → Anita → admin → Karthik flow; verified PDF upload/download, registration, profile save, notifications, admin role/audit, and low-score warnings. Restored clean demo data afterward.
+**Phase 15 acceptance:** `npm run build` passed; `npm audit` reported zero vulnerabilities; API health returned ok; seed counts restored to 7 users, 5 handovers, 20 tasks, and 8 documents; browser login returned 200 with no console errors or failed requests. — 2026-12-07
 
 ## Phase 16 — Docs & deploy
-- [ ] README with screenshots; deploy per SETUP_AND_DEPLOYMENT.md
+- [x] README with dashboard screenshot, features, Windows local setup, demo logins, architecture summary, and project report notes — 2026-12-07 — `README.md`, `client/public/dashboard-preview.png`, `FOLDER_STRUCTURE.md`.
+- [x] Document verified local setup, MongoDB health check, seed warning, and deployment gate — 2026-12-07 — `SETUP_AND_DEPLOYMENT.md`.
+- [ ] Production preparation and click-by-click deployment — Waiting for owner confirmation that local testing is acceptable; do not begin deployment before approval.
 
 ## Phase 17 — Stretch (only if all above ✅)
 - [ ] 30/60/90-day follow-ups · [ ] Q&A thread · [ ] PDF export · [ ] Email notifications
@@ -149,10 +160,14 @@
 | 2026-12-07 | Define dashboard collection sizes and a 7-day upcoming-deadline window | The dashboard contract names these collections but does not define item shapes or a date range; document a bounded, predictable response for the client. |
 | 2026-12-07 | Add admin-specific validation and user create/delete Activity actions | Keep admin request rules isolated and retain accurate audit events for admin-managed accounts. |
 | 2026-12-07 | Define admin list/overview response shapes and last-active-admin protection | The admin endpoints were named but their aggregation/list response details and protection against removing the final active administrator needed to be explicit. |
+| 2026-12-07 | Upgrade React Router to v7 and require Node.js 20+ | React Router v6 had unresolved moderate/high npm audit advisories; the available patched release requires Node.js 20+. The user approved updating the stack documentation before implementation. |
 
 ## Known Issues / Blockers
-- Frontend, seed/admin features, full local demo, and deployment instructions remain unfinished in their later phases.
+- Local app, demo data, and frontend verification are complete. Production preparation and deployment are intentionally deferred until the owner confirms the local test results.
+- Uploads use local disk storage and may not persist on hosts with ephemeral filesystems; review the documented limitation before deployment.
 
 ## Session Log
 - 2026-12-07 — Completed Phase 6 completeness, notifications, dashboard, and deadline reminders; verified with local MongoDB/API integration checks. Next: Phase 7 admin APIs and seed script.
 - 2026-12-07 — Completed Phase 7 admin APIs and seed data; verified all demo accounts and admin permissions. Next: Phase 8 frontend foundation.
+- 2026-12-07 — Completed frontend Phases 8–15; verified responsive views and the Rahul → Anita → admin → Karthik demo, then reseeded the local database. Next: finish local documentation and request confirmation before deployment.
+- 2026-12-07 — Updated README and local setup instructions with the verified Windows commands, demo accounts, architecture/report notes, and dashboard screenshot. Deployment remains paused pending owner confirmation.
