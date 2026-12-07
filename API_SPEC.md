@@ -75,13 +75,18 @@ Dashboard array item shapes:
 
 ## Admin (role A only)
 | GET | /admin/overview | system counts, users by role, handovers by status/org type, activity per day (last 14 days) |
-| GET | /admin/users | `search, role, isActive, page` |
-| POST | /admin/users | create user with role |
+| GET | /admin/users | `search, role, isActive, page, limit` |
+| POST | /admin/users | create user with role; password follows SECURITY.md rules |
 | PUT | /admin/users/:id | update name/role/isActive/organization |
-| DELETE | /admin/users/:id | cannot delete self |
-| GET | /admin/handovers | all handovers, filters `status, organization, search` |
-| DELETE | /admin/handovers/:id | |
+| DELETE | /admin/users/:id | cannot delete self or last active admin |
+| GET | /admin/handovers | all handovers, filters `status, organization, search, page, limit` |
+| DELETE | /admin/handovers/:id | cascades linked tasks, documents/files, and notifications |
 | GET | /admin/activities | `page, limit, user, action` |
+
+Admin response notes:
+- List endpoints return `data[]` and `pagination:{page,limit,total,pages}`; list limits are capped at 50.
+- Overview returns `counts:{users,organizations,handovers,tasks,documents,notifications,activities}`, `usersByRole[]:{role,count}`, `handoversByStatus[]:{status,count}`, `handoversByOrganizationType[]:{type,count}`, and `activityPerDay[]:{date,count}` for the last 14 UTC calendar days.
+- Create/update user responses return the user without password fields. Admin user creation requires `name,email,password,role`; organization and profile fields are optional.
 
 ## Status codes
 200 OK · 201 Created · 400 Validation · 401 Unauthenticated · 403 Forbidden · 404 Not found · 409 Conflict (duplicate email) · 413 File too large · 429 Rate limited · 500 Server.

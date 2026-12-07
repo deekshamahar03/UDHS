@@ -16,6 +16,8 @@ const activityActions = [
   'document_updated',
   'document_deleted',
   'user_registered',
+  'user_created',
+  'user_deleted',
   'user_logged_in',
   'user_logged_out',
   'user_updated',

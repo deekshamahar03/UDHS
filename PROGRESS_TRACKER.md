@@ -3,9 +3,9 @@
 > The agent MUST update this file after every completed task. Format: `- [x] Task — YYYY-MM-DD — files touched — notes`.
 > Status legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked
 
-**Current phase:** Phase 7
+**Current phase:** Phase 8
 **Last updated:** 2026-12-07
-**Next action:** Implement admin APIs and the demo seed script.
+**Next action:** Build the Vite/Tailwind frontend foundation and shared authenticated app shell.
 
 ## Phase overview
 | # | Phase | Status |
@@ -17,7 +17,7 @@
 | 4 | Task APIs | ✅ |
 | 5 | Document/Knowledge APIs + uploads | ✅ |
 | 6 | Completeness engine, notifications, activities, dashboard, cron | ✅ |
-| 7 | Admin APIs + seed script | ⬜ |
+| 7 | Admin APIs + seed script | ✅ |
 | 8 | Frontend foundation (Vite, Tailwind, router, axios, auth context, UI kit) | ⬜ |
 | 9 | Landing page + Login/Register | ⬜ |
 | 10 | Dashboard layout + Dashboard page | ⬜ |
@@ -88,8 +88,12 @@
 **Phase 6 acceptance:** Verified completeness weights/warnings (85-point fixture), level and live detail payload; task/document mutations refresh cached scores; low-score submit succeeds with warnings; reminder execution created 3 recipient notifications once and 0 on immediate rerun; notification list/count/read/read-all/delete and cross-user 404 isolation passed; manager dashboard returned organization handovers, task totals, overdue/upcoming tasks, missing-info alerts, and refreshed average scores. `/api/health` returned ok; all 52 backend JavaScript files passed `node --check`; `npm audit --omit=dev` reported zero vulnerabilities. — 2026-12-07
 
 ## Phase 7 — Admin + seed
-- [ ] Admin controller/routes; `seed/seed.js` per SEED_DATA.md
+- [x] Admin controller/routes and request validation, including password-safe responses and last-active-admin protection — 2026-12-07 — `server/src/controllers/admin.controller.js`, `server/src/routes/admin.routes.js`, `server/src/validators/admin.validator.js`, `server/src/routes/index.js`.
+- [x] Admin handover deletion uses the existing safe cascade cleanup; admin create/update/delete actions are audited — 2026-12-07 — `server/src/controllers/admin.controller.js`, `server/src/controllers/handover.controller.js`, `server/src/models/Activity.js`, `DATABASE_SCHEMA.md`, `SECURITY.md`.
+- [x] Reproducible `npm run seed` data per SEED_DATA.md — 2026-12-07 — `server/src/seed/seed.js` — Clears the seven documented collections; inserts seven users, three organizations, five handovers, 20 tasks, eight procedure/link documents, four unread notifications, and 30 activities.
 **Acceptance:** `npm run seed` works; "Admin" passes. **Backend complete → commit.**
+
+**Phase 7 acceptance:** `npm run seed` completed and printed all seven demo accounts; all seven logins worked with `Password@123` and responses omitted passwords. Seed counts and handover scores matched the documented intent (93 high, 37 low, 70 medium). Admin API checks passed for role protection (member/manager 403), overview counts and 14-day chart, filtered lists, user create/duplicate/update/deactivate/reactivate/delete, deactivated login rejection, last-admin and self-delete protection, and handover cascade deletion. All 56 backend JavaScript files passed `node --check`; `npm audit --omit=dev` reported zero vulnerabilities. The database was reseeded after tests to restore the clean demo state. — 2026-12-07
 
 ## Phase 8 — Frontend foundation
 - [ ] Vite + Tailwind config (design tokens from UI_UX.md), Inter font
@@ -143,9 +147,12 @@
 | 2026-12-07 | Add `document_updated` as an Activity action | Document metadata/content changes need a distinct audit event. |
 | 2026-12-07 | Add optional `Notification.task` and `notification.validator.js` | Reminder deduplication needs a stable task reference, and notification API inputs need their own documented validation module. |
 | 2026-12-07 | Define dashboard collection sizes and a 7-day upcoming-deadline window | The dashboard contract names these collections but does not define item shapes or a date range; document a bounded, predictable response for the client. |
+| 2026-12-07 | Add admin-specific validation and user create/delete Activity actions | Keep admin request rules isolated and retain accurate audit events for admin-managed accounts. |
+| 2026-12-07 | Define admin list/overview response shapes and last-active-admin protection | The admin endpoints were named but their aggregation/list response details and protection against removing the final active administrator needed to be explicit. |
 
 ## Known Issues / Blockers
 - Frontend, seed/admin features, full local demo, and deployment instructions remain unfinished in their later phases.
 
 ## Session Log
 - 2026-12-07 — Completed Phase 6 completeness, notifications, dashboard, and deadline reminders; verified with local MongoDB/API integration checks. Next: Phase 7 admin APIs and seed script.
+- 2026-12-07 — Completed Phase 7 admin APIs and seed data; verified all demo accounts and admin permissions. Next: Phase 8 frontend foundation.

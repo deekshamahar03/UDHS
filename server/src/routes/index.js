@@ -8,6 +8,7 @@ const taskRoutes = require('./task.routes');
 const documentRoutes = require('./document.routes');
 const notificationRoutes = require('./notification.routes');
 const dashboardRoutes = require('./dashboard.routes');
+const adminRoutes = require('./admin.routes');
 
 const router = express.Router();
 
@@ -19,5 +20,6 @@ router.use('/tasks', taskRoutes);
 router.use('/', documentRoutes);
 router.use('/notifications', notificationRoutes);
 router.use('/dashboard', dashboardRoutes);
+router.use('/admin', adminRoutes);
 
 module.exports = router;

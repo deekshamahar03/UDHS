@@ -33,7 +33,7 @@
 ## Secrets & data
 - `.env` git-ignored; `.env.example` committed with placeholders.
 - Platform must not store raw credentials/passwords of external systems; only "how to request access" notes. Show warning in UI near dependency access field.
-- Admin cannot delete themselves or demote the last admin.
+- Admin cannot delete themselves or demote, deactivate, or delete the last active admin.
 
 ## Checklist before finishing
 - [ ] No secrets in repo  - [ ] All private routes behind `auth`  - [ ] Role checks tested with 3 roles
