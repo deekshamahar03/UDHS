@@ -2,6 +2,7 @@
 const Handover = require('../models/Handover');
 const Organization = require('../models/Organization');
 const User = require('../models/User');
+const Document = require('../models/Document');
 const Notification = require('../models/Notification');
 const Activity = require('../models/Activity');
 const Task = require('../models/Task');
@@ -9,6 +10,7 @@ const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 const access = require('../services/access.service');
 const activityService = require('../services/activity.service');
+const { removeStoredFile } = require('../utils/fileStorage');
 
 const listFields = 'title organization organizationName department outgoingPerson successor status completenessScore createdBy updatedAt';
 const handoverFields = [
@@ -81,29 +83,8 @@ async function normalizeSuccessor(input, existing) {
   };
 }
 
-function accessibleFilter(user, role) {
-  if (role === 'outgoing') {
-    return { createdBy: user._id };
-  }
-  if (role === 'successor') {
-    return { 'successor.user': user._id };
-  }
-  if (user.role === 'admin') {
-    return {};
-  }
-
-  const visibleToUser = [
-    { createdBy: user._id },
-    { 'successor.user': user._id },
-  ];
-  if (user.role === 'manager' && user.organization) {
-    visibleToUser.push({ organization: user.organization });
-  }
-  return { $or: visibleToUser };
-}
-
 exports.listHandovers = asyncHandler(async (req, res) => {
-  const conditions = [accessibleFilter(req.user, req.query.role || 'all')];
+  const conditions = [access.visibleHandoverFilter(req.user, req.query.role || 'all')];
   if (req.query.status) {
     conditions.push({ status: req.query.status });
   }
@@ -213,9 +194,12 @@ exports.getHandover = asyncHandler(async (req, res) => {
       inProgress: taskSummary.inProgress,
     }
     : { total: 0, completed: 0, pending: 0, inProgress: 0 };
+  const documents = await Document.find({ handover: handover._id })
+    .populate('uploadedBy', 'name email')
+    .sort({ createdAt: -1 });
   const data = handover.toObject();
   data.tasks = tasks;
-  data.documents = [];
+  data.documents = documents.map((document) => document.toJSON());
   data.taskProgress = {
     total: tasks.total,
     completed: tasks.completed,
@@ -271,7 +255,15 @@ exports.deleteHandover = asyncHandler(async (req, res) => {
     throw new ApiError(403, 'You do not have permission to delete this handover.');
   }
 
+  const documents = await Document.find({ handover: handover._id }).select('file.path').lean();
+  for (const document of documents) {
+    if (document.file && document.file.path) {
+      await removeStoredFile(document.file.path);
+    }
+  }
   await Promise.all([
+    Task.deleteMany({ handover: handover._id }),
+    Document.deleteMany({ handover: handover._id }),
     Notification.deleteMany({ handover: handover._id }),
     handover.deleteOne(),
   ]);

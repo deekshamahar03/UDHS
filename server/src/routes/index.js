@@ -5,6 +5,7 @@ const userRoutes = require('./user.routes');
 const organizationRoutes = require('./organization.routes');
 const handoverRoutes = require('./handover.routes');
 const taskRoutes = require('./task.routes');
+const documentRoutes = require('./document.routes');
 
 const router = express.Router();
 
@@ -13,5 +14,6 @@ router.use('/users', userRoutes);
 router.use('/organizations', organizationRoutes);
 router.use('/handovers', handoverRoutes);
 router.use('/tasks', taskRoutes);
+router.use('/', documentRoutes);
 
 module.exports = router;

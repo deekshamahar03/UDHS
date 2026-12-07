@@ -39,6 +39,27 @@ function canComplete(user, handover) {
     || managesOrganization(user, handover);
 }
 
+function visibleHandoverFilter(user, role = 'all') {
+  if (role === 'outgoing') {
+    return { createdBy: user._id };
+  }
+  if (role === 'successor') {
+    return { 'successor.user': user._id };
+  }
+  if (user.role === 'admin') {
+    return {};
+  }
+
+  const visibleToUser = [
+    { createdBy: user._id },
+    { 'successor.user': user._id },
+  ];
+  if (user.role === 'manager' && user.organization) {
+    visibleToUser.push({ organization: user.organization });
+  }
+  return { $or: visibleToUser };
+}
+
 function canManageTasks(user, handover) {
   return user.role === 'admin'
     || sameId(user._id, handover.createdBy)
@@ -51,5 +72,6 @@ module.exports = {
   canDelete,
   canReview,
   canComplete,
+  visibleHandoverFilter,
   canManageTasks,
 };

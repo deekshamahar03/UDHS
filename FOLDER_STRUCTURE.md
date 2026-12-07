@@ -61,6 +61,7 @@ udhs/
 │       │   └── notFound.js
 │       ├── validators/           # express-validator chains per resource
 │       │   ├── auth.validator.js
+│       │   ├── document.validator.js
 │       │   ├── organization.validator.js
 │       │   ├── handover.validator.js
 │       │   ├── task.validator.js
@@ -76,6 +77,7 @@ udhs/
 │       │   ├── ApiError.js
 │       │   ├── asyncHandler.js
 │       │   ├── generateToken.js
+│       │   ├── fileStorage.js
 │       │   └── constants.js
 │       └── seed/
 │           └── seed.js

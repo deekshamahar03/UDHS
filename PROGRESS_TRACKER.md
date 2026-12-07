@@ -3,9 +3,9 @@
 > The agent MUST update this file after every completed task. Format: `- [x] Task — YYYY-MM-DD — files touched — notes`.
 > Status legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked
 
-**Current phase:** Phase 5
+**Current phase:** Phase 6
 **Last updated:** 2026-12-07
-**Next action:** Implement document/procedure/link storage, secure file upload/download, knowledge-base listing, and cleanup.
+**Next action:** Implement completeness calculation, dashboard stats, notification APIs, and deadline reminders.
 
 ## Phase overview
 | # | Phase | Status |
@@ -15,8 +15,8 @@
 | 2 | Authentication & users | ✅ |
 | 3 | Organizations + Handover APIs | ✅ |
 | 4 | Task APIs | ✅ |
-| 5 | Document/Knowledge APIs + uploads | 🟡 |
-| 6 | Completeness engine, notifications, activities, dashboard, cron | ⬜ |
+| 5 | Document/Knowledge APIs + uploads | ✅ |
+| 6 | Completeness engine, notifications, activities, dashboard, cron | 🟡 |
 | 7 | Admin APIs + seed script | ⬜ |
 | 8 | Frontend foundation (Vite, Tailwind, router, axios, auth context, UI kit) | ⬜ |
 | 9 | Landing page + Login/Register | ⬜ |
@@ -71,8 +71,11 @@
 **Phase 4 acceptance:** Verified task create/list/filter, handover visibility, assignee-only status updates, completedAt set/cleared, deadline reminder reset, task assignment notifications, and automatic handover completion. All 39 backend source files pass `node --check`; npm audit is clean. — 2026-12-07
 
 ## Phase 5 — Documents
-- [ ] Model `Document`; `middleware/upload.js`; controller; routes; download endpoint; knowledge base list
+- [x] Model `Document`; `middleware/upload.js`; controller; routes; download endpoint; knowledge base list — 2026-12-07 — `server/src/models/Document.js`, `server/src/middleware/upload.js`, `server/src/utils/fileStorage.js`, `server/src/validators/document.validator.js`, `server/src/controllers/document.controller.js`, `server/src/routes/document.routes.js`, `server/src/routes/index.js` — File paths are restricted to the configured upload directory and are never exposed in API responses.
+- [x] Extend handover detail and cascade deletion for documents — 2026-12-07 — `server/src/controllers/handover.controller.js`, `server/src/middleware/validate.js`, `server/src/middleware/errorHandler.js` — Deleting a handover removes linked files, documents, tasks, and notifications.
 **Acceptance:** "Documents" passes.
+
+**Phase 5 acceptance:** Tested PDF upload/download, `.exe` rejection (400), >10 MB rejection (413), authentication/access checks, procedure and link creation, metadata editing, knowledge-base filters, document deletion, handover cascade cleanup, and absence of file paths in API data. All 45 server JavaScript files pass `node --check`; npm audit is clean. — 2026-12-07
 
 ## Phase 6 — Intelligence
 - [ ] `completeness.service.js` (+ cache score on changes)
@@ -132,9 +135,11 @@
 | 2026-12-07 | Implement the Activity model/service in Phase 2 as a shared prerequisite | The documented auth and organization endpoints must log mutations before Phase 3 uses the same service for handovers. Added explicit action values to `DATABASE_SCHEMA.md`. |
 | 2026-12-07 | Add `handover_completed` as an Activity action | Completion is a distinct lifecycle event and needs an accurate audit record. |
 | 2026-12-07 | Split lifecycle handlers into `handoverLifecycle.controller.js` | Keep controller files readable and within the project’s approximate 300-line guideline. |
+| 2026-12-07 | Add document-specific validation and shared safe file-path utilities to the documented structure | Upload/download and cascade deletion must share file path checks without duplicating path security logic. |
+| 2026-12-07 | Add `document_updated` as an Activity action | Document metadata/content changes need a distinct audit event. |
 
 ## Known Issues / Blockers
-- `GET /handovers/:id` still needs its document list and live completeness payload; integrate those in Phases 5 and 6.
+- `GET /handovers/:id` still needs the live completeness payload, which is being implemented in Phase 6.
 
 ## Session Log
 (Agent appends: date — what was done — what's next)

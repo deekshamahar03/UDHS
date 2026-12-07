@@ -28,6 +28,9 @@ function errorHandler(error, req, res, next) {
   } else if (error.type === 'entity.too.large' || error.code === 'LIMIT_FILE_SIZE') {
     statusCode = 413;
     message = 'The submitted content is too large.';
+  } else if (error.name === 'MulterError') {
+    statusCode = 400;
+    message = 'The uploaded file could not be processed.';
   } else if (statusCode >= 500) {
     message = 'Internal server error.';
     console.error(error);

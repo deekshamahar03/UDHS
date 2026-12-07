@@ -13,6 +13,7 @@ const activityActions = [
   'task_updated',
   'task_deleted',
   'document_uploaded',
+  'document_updated',
   'document_deleted',
   'user_registered',
   'user_logged_in',
