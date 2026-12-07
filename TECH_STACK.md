@@ -3,9 +3,9 @@
 Use **exactly** these. Do not swap libraries without logging a decision.
 
 ## Runtime
-- Node.js 18+ LTS (20 recommended), npm 9+
+- Node.js 20+ LTS (22 recommended), npm 9+
 - MongoDB: local Community Server **or** MongoDB Atlas free tier
-- Keep backend dependency major versions compatible with Node.js 18; prefer Mongoose 8 and dotenv 16. Use node-cron 4 to avoid the vulnerable uuid dependency in node-cron 3.
+- Keep backend dependency major versions compatible with Node.js 20+; prefer Mongoose 8 and dotenv 16. Use node-cron 4 to avoid the vulnerable uuid dependency in node-cron 3.
 
 ## Frontend (`/client`)
 | Purpose | Library |
@@ -13,7 +13,7 @@ Use **exactly** these. Do not swap libraries without logging a decision.
 | Build tool | **Vite** (React template) |
 | UI | React 18, JavaScript (no TypeScript) |
 | Styling | **Tailwind CSS v3.4** + PostCSS + Autoprefixer (use v3, NOT v4, for simple setup) |
-| Routing | react-router-dom v6 |
+| Routing | react-router-dom v7 |
 | HTTP | axios (single configured instance with JWT interceptor) |
 | Charts | recharts |
 | Icons | lucide-react |

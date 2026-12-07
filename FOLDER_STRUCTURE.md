@@ -91,10 +91,15 @@ udhs/
     ├── vite.config.js
     ├── tailwind.config.js
     ├── postcss.config.js
+    ├── public/
+    │   ├── dashboard-preview.png
+    │   └── favicon.svg
     └── src/
         ├── main.jsx
         ├── App.jsx               # router definition
         ├── index.css             # tailwind directives + base styles
+        ├── assets/
+        │   └── hero.png
         ├── api/
         │   ├── axios.js
         │   ├── authApi.js
@@ -114,23 +119,22 @@ udhs/
         │   ├── PublicLayout.jsx
         │   └── DashboardLayout.jsx
         ├── components/
-        │   ├── ui/               # Button, Input, Select, Textarea, Card, Modal, Badge,
-        │   │                     # ProgressBar, ScoreRing, Spinner, EmptyState, ConfirmDialog,
-        │   │                     # Tabs, DataTable, Pagination, StatCard, Alert
-        │   ├── layout/           # Sidebar, Topbar, NotificationBell, UserMenu
-        │   ├── landing/          # Hero, Features, HowItWorks, Benefits, Footer, Navbar
-        │   ├── handover/         # HandoverForm, ResponsibilityList, ContactList,
-        │   │                     # DependencyList, CompletenessPanel, ReviewPanel, StatusBadge
-        │   ├── task/             # TaskForm, TaskTable, TaskCard
-        │   └── document/         # UploadDropzone, DocumentList
+        │   ├── ui/               # Alert, Badge, Button, Card, ConfirmDialog, DataTable,
+        │   │                     # EmptyState, Input, Modal, Pagination, ProgressBar,
+        │   │                     # ScoreRing, Select, Spinner, StatCard, Tabs, Textarea
+        │   ├── layout/           # NotificationBell, Sidebar, Topbar, UserMenu
+        │   ├── landing/          # Benefits, Features, Footer, Hero, HowItWorks, Navbar
+        │   ├── handover/         # CompletenessPanel, ContactList, DeadlineList,
+        │   │                     # DependencyList, HandoverForm, ResponsibilityList,
+        │   │                     # ReviewPanel, StatusBadge
+        │   ├── task/             # TaskForm
+        │   └── document/         # DocumentList
         ├── pages/
         │   ├── Landing.jsx
         │   ├── Login.jsx
         │   ├── Register.jsx
         │   ├── Dashboard.jsx
         │   ├── HandoverList.jsx
-        │   ├── HandoverCreate.jsx
-        │   ├── HandoverEdit.jsx
         │   ├── HandoverDetail.jsx
         │   ├── MyTasks.jsx
         │   ├── KnowledgeBase.jsx
@@ -142,12 +146,12 @@ udhs/
         │       ├── AdminUsers.jsx
         │       ├── AdminHandovers.jsx
         │       └── AdminActivity.jsx
-        ├── hooks/
-        │   └── useFetch.js
         └── utils/
             ├── constants.js      # status, priority, category enums + colors
             └── format.js
 ```
+
+Handover create and edit routes reuse the `HandoverForm` component; the wizard is not duplicated into separate page files.
 
 ## Rules
 - File names: React components `PascalCase.jsx`; everything else `camelCase.js` or `name.type.js` on server.
