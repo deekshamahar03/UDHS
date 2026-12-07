@@ -5,7 +5,7 @@
 
 **Current phase:** Phase 16
 **Last updated:** 2026-12-07
-**Next action:** Ask whether to migrate uploads to Cloudinary; then guide the owner through GitHub, Atlas, Render, and Vercel.
+**Next action:** Wait for the owner to create an empty GitHub repository and provide its URL; then guide the push and cloud setup.
 
 ## Phase overview
 | # | Phase | Status |
@@ -137,7 +137,7 @@
 - [x] Require production database/CORS settings instead of local defaults — 2026-12-07 — `server/src/config/env.js` — Production rejects local MongoDB and localhost frontend origins.
 - [x] Add Vercel and Netlify SPA rewrites — 2026-12-07 — `client/vercel.json`, `client/public/_redirects` — Vercel JSON parsed; Netlify rule was copied into the production build.
 - [x] Verify production startup/error handling and update provider instructions — 2026-12-07 — `server/src/config/env.js`, `SETUP_AND_DEPLOYMENT.md` — `npm start` health check passed; production stack suppression and CORS origin were tested.
-- [ ] Decide whether to migrate uploads from local disk — requires separate owner approval; no storage provider change yet.
+- [x] Decide whether to migrate uploads from local disk — 2026-12-07 — `PROGRESS_TRACKER.md`, `SETUP_AND_DEPLOYMENT.md` — Owner chose to keep local disk and accepts that uploads may be lost after a restart or redeploy; no cloud-storage provider was added.
 **Production readiness acceptance:** Production environment validation, CORS restriction, stack suppression, `npm start`, Vercel rewrite, Netlify redirect, and frontend build checks passed. — 2026-12-07
 
 ## Phase 17 — Stretch (only if all above ✅)
@@ -168,8 +168,8 @@
 | 2026-12-07 | Require explicit `MONGO_URI` and `CLIENT_URL` in production | Prevent a production service from silently using a local database URI or allowing only the development frontend origin. |
 
 ## Known Issues / Blockers
-- Local app, demo data, and frontend verification are complete. Production preparation and deployment are intentionally deferred until the owner confirms the local test results.
-- Uploads use local disk storage and may not persist on hosts with ephemeral filesystems; review the documented limitation before deployment.
+- Local app, demo data, frontend verification, and production preparation are complete. Live deployment is waiting for the owner's GitHub repository and hosting credentials.
+- The owner chose local-disk uploads and accepts that free-hosting filesystems may lose uploaded files after a restart or redeploy.
 
 ## Session Log
 - 2026-12-07 — Completed Phase 6 completeness, notifications, dashboard, and deadline reminders; verified with local MongoDB/API integration checks. Next: Phase 7 admin APIs and seed script.
@@ -177,3 +177,4 @@
 - 2026-12-07 — Completed frontend Phases 8–15; verified responsive views and the Rahul → Anita → admin → Karthik demo, then reseeded the local database. Next: finish local documentation and request confirmation before deployment.
 - 2026-12-07 — Updated README and local setup instructions with the verified Windows commands, demo accounts, architecture/report notes, and dashboard screenshot. Deployment remains paused pending owner confirmation.
 - 2026-12-07 — Owner confirmed local testing. Added production environment guards and Vercel/Netlify SPA fallbacks; verified production CORS, error responses, `npm start`, and frontend build. Next: get separate approval on persistent upload storage before provider setup.
+- 2026-12-07 — Owner chose to keep local-disk uploads and accept the ephemeral-storage limitation. Next: create an empty GitHub repository so the project can be pushed and connected to hosting.

@@ -74,7 +74,7 @@ Local setup and the demo flow have been verified and the project owner has confi
 5. **Connect and seed:** add `VITE_API_URL` to Vercel using the Render URL plus `/api`, then redeploy the frontend. If demo data is wanted, run `npm run seed` locally with the Atlas URI exactly once; it resets the database collections.
 6. **Smoke-test:** test `/api/health`, login, handover creation, document upload/download, and notifications using `TESTING.md`. Update Render's `CLIENT_URL` and redeploy if the final Vercel URL changes.
 
-**Upload storage warning:** uploads currently use `server/uploads` on local disk. Free hosting disks may be temporary, so uploaded files can disappear when a service restarts or redeploys. Cloudinary (or another persistent object-storage provider) is not configured. Do not rely on uploaded files persisting in production unless storage is migrated; switching providers requires separate owner approval and changes to the upload middleware and document controller.
+**Upload storage warning:** uploads use `server/uploads` on local disk. Free hosting disks may be temporary, so uploaded files can disappear when a service restarts or redeploys. The project owner chose to keep local storage and accepts this limitation for the current deployment; Cloudinary (or another persistent object-storage provider) is not configured.
 
 ### GitHub
 
@@ -121,4 +121,5 @@ Local setup and the demo flow have been verified and the project owner has confi
 - [x] Seed script and local demo flow verified
 - [x] No browser console errors; frontend production build succeeds
 - [x] Production environment, SPA rewrites, and deployment instructions verified
-- [ ] Cloud file storage decision and live deployment — owner decision/credentials required
+- [x] Upload storage decision recorded: keep local disk and accept ephemeral-file risk
+- [ ] Live deployment — requires the owner's GitHub repository and hosting account setup
