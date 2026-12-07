@@ -60,6 +60,7 @@ udhs/
 │       │   └── notFound.js
 │       ├── validators/           # express-validator chains per resource
 │       │   ├── auth.validator.js
+│       │   ├── organization.validator.js
 │       │   ├── handover.validator.js
 │       │   ├── task.validator.js
 │       │   └── user.validator.js

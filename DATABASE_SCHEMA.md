@@ -104,7 +104,7 @@ Index `{ user:1, isRead:1, createdAt:-1 }`.
 | user | ObjectId → User | actor |
 | organization | ObjectId | optional, for admin filtering |
 | handover | ObjectId | optional |
-| action | String | enum e.g. `handover_created, handover_updated, handover_submitted, handover_accepted, handover_rejected, handover_deleted, task_created, task_updated, task_deleted, document_uploaded, document_deleted, user_registered, user_updated, role_changed` |
+| action | String | enum including `handover_created, handover_updated, handover_submitted, handover_accepted, handover_rejected, handover_deleted, task_created, task_updated, task_deleted, document_uploaded, document_deleted, user_registered, user_logged_in, user_logged_out, user_updated, password_changed, organization_created, organization_updated, role_changed` |
 | description | String | human-readable |
 | meta | Mixed | optional |
 

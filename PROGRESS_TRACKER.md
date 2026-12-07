@@ -3,17 +3,17 @@
 > The agent MUST update this file after every completed task. Format: `- [x] Task — YYYY-MM-DD — files touched — notes`.
 > Status legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked
 
-**Current phase:** Phase 2
+**Current phase:** Phase 3
 **Last updated:** 2026-12-07
-**Next action:** Implement authentication, user and organization models, and their documented APIs.
+**Next action:** Build Handover, Notification models and access/activity/notification services, then implement handover APIs.
 
 ## Phase overview
 | # | Phase | Status |
 |---|---|---|
 | 0 | Prerequisites & project scaffolding | ✅ |
 | 1 | Backend foundation (server, DB, middleware, utils) | ✅ |
-| 2 | Authentication & users | 🟡 |
-| 3 | Organizations + Handover APIs | ⬜ |
+| 2 | Authentication & users | ✅ |
+| 3 | Organizations + Handover APIs | 🟡 |
 | 4 | Task APIs | ⬜ |
 | 5 | Document/Knowledge APIs + uploads | ⬜ |
 | 6 | Completeness engine, notifications, activities, dashboard, cron | ⬜ |
@@ -46,11 +46,14 @@
 **Phase 1 acceptance:** `npm run dev` connected to local MongoDB; health endpoint returned ok; `npm audit` and `npm audit --omit=dev` report zero vulnerabilities. — 2026-12-07
 
 ## Phase 2 — Auth & users
-- [ ] Models: `User`, `Organization`
-- [ ] `middleware/auth.js`, `authorize.js`
-- [ ] Auth validators, controller, routes (register/login/me/profile/change-password/logout)
-- [ ] `user.routes` search, `organization.routes`
+- [x] Models: `User`, `Organization` — 2026-12-07 — `server/src/models/User.js`, `server/src/models/Organization.js` — Passwords hash with bcryptjs; JSON never exposes password.
+- [x] `middleware/auth.js`, `authorize.js` — 2026-12-07 — `server/src/middleware/auth.js`, `server/src/middleware/authorize.js` — JWT is checked against active user and current DB role.
+- [x] Auth validators, controller, routes (register/login/me/profile/change-password/logout) — 2026-12-07 — `server/src/validators/auth.validator.js`, `server/src/controllers/auth.controller.js`, `server/src/routes/auth.routes.js` — Generic login errors; profile role mass-assignment blocked.
+- [x] `user.routes` search, `organization.routes` — 2026-12-07 — user/organization validators, controllers, routes, `server/src/routes/index.js` — Search capped at 10 and same-organization matches are prioritized.
+- [x] Shared Activity model/service pulled forward to support required auth and organization audit records — 2026-12-07 — `server/src/models/Activity.js`, `server/src/services/activity.service.js`, `DATABASE_SCHEMA.md` — Register/login/logout/profile/password/organization mutations log activity.
 **Acceptance:** TESTING.md "Auth" passes.
+
+**Phase 2 acceptance:** API checks passed for registration, duplicate email, generic failed login, unauthenticated access, protected profile, password changes, user search, organization permissions, activity records, and password redaction. All 27 backend JavaScript files pass `node --check`; `npm audit` reports zero vulnerabilities. — 2026-12-07
 
 ## Phase 3 — Handovers
 - [ ] Models: `Handover`, `Activity`, `Notification` (needed by services)
@@ -121,6 +124,8 @@
 | 2026-12-07 | Use the current project folder as the root instead of creating a nested `udhs/` folder | Project documents are already in the current folder and the user explicitly requested no nested duplicate. |
 | 2026-12-07 | Pin backend dependency majors compatible with Node.js 18 | Latest Mongoose and dotenv majors require newer Node versions than the documented minimum. |
 | 2026-12-07 | Use node-cron 4 instead of 3 | node-cron 3 pulls a moderate uuid security advisory; node-cron 4 retains the required scheduling API. |
+| 2026-12-07 | Add `organization.validator.js` to the documented server structure | Organization create/update endpoints need resource-specific input validation without mixing it into unrelated validators. |
+| 2026-12-07 | Implement the Activity model/service in Phase 2 as a shared prerequisite | The documented auth and organization endpoints must log mutations before Phase 3 uses the same service for handovers. Added explicit action values to `DATABASE_SCHEMA.md`. |
 
 ## Known Issues / Blockers
 (none yet)

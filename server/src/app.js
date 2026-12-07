@@ -8,6 +8,7 @@ const morgan = require('morgan');
 const env = require('./config/env');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
+const routes = require('./routes');
 
 const app = express();
 const globalLimiter = rateLimit({
@@ -43,6 +44,7 @@ app.get('/api/health', (req, res) => {
   res.json({ success: true, status: 'ok' });
 });
 
+app.use('/api', routes);
 app.use(notFound);
 app.use(errorHandler);
 
