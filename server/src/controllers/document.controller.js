@@ -6,6 +6,7 @@ const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 const access = require('../services/access.service');
 const activityService = require('../services/activity.service');
+const completenessService = require('../services/completeness.service');
 const {
   getStoredRelativePath,
   removeStoredFile,
@@ -126,6 +127,7 @@ exports.createDocument = asyncHandler(async (req, res) => {
     }
     throw error;
   }
+  await completenessService.calculateCompleteness(req.handover._id);
   await activityService.logActivity({
     user: req.user._id,
     organization: req.handover.organization,
@@ -168,6 +170,7 @@ exports.updateDocument = asyncHandler(async (req, res) => {
     document.tags = parseTags(req.body.tags);
   }
   await document.save();
+  await completenessService.calculateCompleteness(handover._id);
   await activityService.logActivity({
     user: req.user._id,
     organization: handover.organization,
@@ -193,6 +196,7 @@ exports.deleteDocument = asyncHandler(async (req, res) => {
     await removeStoredFile(document.file.path);
   }
   await document.deleteOne();
+  await completenessService.calculateCompleteness(handover._id);
   await activityService.logActivity({
     user: req.user._id,
     organization: handover.organization,

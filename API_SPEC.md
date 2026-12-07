@@ -58,16 +58,20 @@ Base URL: `/api`. Auth: `Authorization: Bearer <JWT>` unless marked **Public**. 
 Upload limits: ≤ `MAX_FILE_SIZE_MB`; allowed: pdf, doc, docx, png, jpg/jpeg, (optional xlsx, txt). See SECURITY.md.
 
 ## Notifications
-| GET | /notifications | Auth | paginated, filter `unread=true` |
-| GET | /notifications/unread-count | Auth | `{count}` |
-| PUT | /notifications/:id/read | Auth | |
-| PUT | /notifications/read-all | Auth | |
-| DELETE | /notifications/:id | Auth | |
+| GET | /notifications | Auth | paginated, filter `unread=true`; latest first; returns `data[]` and `pagination:{page,limit,total,pages}` |
+| GET | /notifications/unread-count | Auth | `data:{count}` |
+| PUT | /notifications/:id/read | Auth | marks only the signed-in user's notification read |
+| PUT | /notifications/read-all | Auth | marks all unread notifications for the signed-in user read |
+| DELETE | /notifications/:id | Auth | deletes only the signed-in user's notification |
 
 ## Dashboard
 | GET | /dashboard/stats | Auth | `{totalHandovers, pendingHandovers, completedHandovers, draftHandovers, assignedTasks:{total,pending,inProgress,completed,overdue}, avgCompleteness, statusBreakdown[], tasksByPriority[], recentActivities[], missingInfoAlerts[], upcomingDeadlines[]}` scoped to the user (M sees org-wide) |
 
-`missingInfoAlerts[]`: `{handoverId, title, score, warnings[]}` for accessible handovers with score < 70 (top 5).
+Dashboard array item shapes:
+- `statusBreakdown[]`: `{status, count}`; `tasksByPriority[]`: `{priority, count}`.
+- `recentActivities[]`: the latest 10 accessible Activity records, with `user:{name,email}` and `handover:{title}` when those records still exist.
+- `missingInfoAlerts[]`: `{handoverId, title, score, warnings[]}` for accessible handovers with score < 70 (top 5).
+- `upcomingDeadlines[]`: up to 10 incomplete tasks due in the next 7 days, sorted by deadline, with `handover:{title}` and `assignedTo:{name,email}` when present.
 
 ## Admin (role A only)
 | GET | /admin/overview | system counts, users by role, handovers by status/org type, activity per day (last 14 days) |

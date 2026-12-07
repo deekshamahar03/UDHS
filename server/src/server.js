@@ -2,9 +2,11 @@
 const app = require('./app');
 const connectDatabase = require('./config/db');
 const env = require('./config/env');
+const { scheduleDeadlineReminders } = require('./jobs/deadlineReminder.job');
 
 async function startServer() {
   await connectDatabase();
+  scheduleDeadlineReminders();
   app.listen(env.port, () => {
     console.log(`Server running on ${env.port}`);
   });

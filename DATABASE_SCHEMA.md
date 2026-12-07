@@ -94,6 +94,7 @@ So Documents handle uploads **and** stored procedures/resources.
 | message | String | |
 | link | String | client route e.g. `/handovers/:id` |
 | handover | ObjectId | optional |
+| task | ObjectId → Task | optional, used to identify reminder notifications |
 | isRead | Boolean | default false |
 
 Index `{ user:1, isRead:1, createdAt:-1 }`.

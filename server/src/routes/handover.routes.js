@@ -19,6 +19,7 @@ router.post('/:handoverId/tasks', taskValidator.create, validate, taskController
 router.post('/:id/submit', validator.id, validate, lifecycleController.submitHandover);
 router.post('/:id/review', validator.review, validate, lifecycleController.reviewHandover);
 router.post('/:id/complete', validator.id, validate, lifecycleController.completeHandover);
+router.get('/:id/completeness', validator.id, validate, controller.getHandoverCompleteness);
 router.get('/:id', validator.id, validate, controller.getHandover);
 router.put('/:id', validator.update, validate, controller.updateHandover);
 router.delete('/:id', validator.id, validate, controller.deleteHandover);

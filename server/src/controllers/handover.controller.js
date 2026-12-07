@@ -10,6 +10,7 @@ const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 const access = require('../services/access.service');
 const activityService = require('../services/activity.service');
+const completenessService = require('../services/completeness.service');
 const { removeStoredFile } = require('../utils/fileStorage');
 
 const listFields = 'title organization organizationName department outgoingPerson successor status completenessScore createdBy updatedAt';
@@ -147,6 +148,8 @@ exports.createHandover = asyncHandler(async (req, res) => {
     status: 'draft',
   });
 
+  const completeness = await completenessService.calculateCompleteness(handover._id);
+  handover.completenessScore = completeness.score;
   await activityService.logActivity({
     user: req.user._id,
     organization: handover.organization,
@@ -167,6 +170,8 @@ exports.getHandover = asyncHandler(async (req, res) => {
     throw new ApiError(403, 'You do not have permission to view this handover.');
   }
 
+  const completeness = await completenessService.calculateCompleteness(handover._id);
+  handover.completenessScore = completeness.score;
   await handover.populate([
     { path: 'organization', select: 'name type description website' },
     { path: 'createdBy', select: 'name email designation' },
@@ -205,7 +210,17 @@ exports.getHandover = asyncHandler(async (req, res) => {
     completed: tasks.completed,
     percentage: tasks.total ? Math.round((tasks.completed / tasks.total) * 100) : 0,
   };
+  data.completeness = completeness;
   return res.json({ success: true, data });
+});
+
+exports.getHandoverCompleteness = asyncHandler(async (req, res) => {
+  const handover = await findHandoverOrThrow(req.params.id);
+  if (!access.canView(req.user, handover)) {
+    throw new ApiError(403, 'You do not have permission to view this handover.');
+  }
+  const completeness = await completenessService.calculateCompleteness(handover._id);
+  return res.json({ success: true, data: completeness });
 });
 
 exports.updateHandover = asyncHandler(async (req, res) => {
@@ -235,6 +250,8 @@ exports.updateHandover = asyncHandler(async (req, res) => {
   }
 
   await handover.save();
+  const completeness = await completenessService.calculateCompleteness(handover._id);
+  handover.completenessScore = completeness.score;
   await activityService.logActivity({
     user: req.user._id,
     organization: handover.organization,

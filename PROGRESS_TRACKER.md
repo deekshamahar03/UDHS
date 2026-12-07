@@ -3,9 +3,9 @@
 > The agent MUST update this file after every completed task. Format: `- [x] Task — YYYY-MM-DD — files touched — notes`.
 > Status legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked
 
-**Current phase:** Phase 6
+**Current phase:** Phase 7
 **Last updated:** 2026-12-07
-**Next action:** Implement completeness calculation, dashboard stats, notification APIs, and deadline reminders.
+**Next action:** Implement admin APIs and the demo seed script.
 
 ## Phase overview
 | # | Phase | Status |
@@ -16,7 +16,7 @@
 | 3 | Organizations + Handover APIs | ✅ |
 | 4 | Task APIs | ✅ |
 | 5 | Document/Knowledge APIs + uploads | ✅ |
-| 6 | Completeness engine, notifications, activities, dashboard, cron | 🟡 |
+| 6 | Completeness engine, notifications, activities, dashboard, cron | ✅ |
 | 7 | Admin APIs + seed script | ⬜ |
 | 8 | Frontend foundation (Vite, Tailwind, router, axios, auth context, UI kit) | ⬜ |
 | 9 | Landing page + Login/Register | ⬜ |
@@ -78,10 +78,14 @@
 **Phase 5 acceptance:** Tested PDF upload/download, `.exe` rejection (400), >10 MB rejection (413), authentication/access checks, procedure and link creation, metadata editing, knowledge-base filters, document deletion, handover cascade cleanup, and absence of file paths in API data. All 45 server JavaScript files pass `node --check`; npm audit is clean. — 2026-12-07
 
 ## Phase 6 — Intelligence
-- [ ] `completeness.service.js` (+ cache score on changes)
-- [ ] `/handovers/:id/completeness`, `/dashboard/stats`
-- [ ] `notification.routes/controller`; `jobs/deadlineReminder.job.js` started in server.js
+- [x] `completeness.service.js` with weighted checks, warnings, level, breakdown, and score cache refresh after handover/task/document changes — 2026-12-07 — `server/src/services/completeness.service.js`, handover/task/document controllers.
+- [x] Live completeness in handover detail, `/handovers/:id/completeness`, and submit warnings below score 50 — 2026-12-07 — `server/src/controllers/handover.controller.js`, `server/src/controllers/handoverLifecycle.controller.js`, `server/src/routes/handover.routes.js`.
+- [x] Notification inbox/count/read/read-all/delete APIs and scoped dashboard stats — 2026-12-07 — `server/src/validators/notification.validator.js`, notification/dashboard controllers and routes, `server/src/routes/index.js`.
+- [x] Daily `0 8 * * *` due-soon/overdue reminders with per-user/task/type daily deduplication — 2026-12-07 — `server/src/jobs/deadlineReminder.job.js`, `server/src/server.js`, `server/src/models/Notification.js`.
+- [x] Document response shapes, score reminder task reference, and dashboard date window — 2026-12-07 — `DATABASE_SCHEMA.md`, `API_SPEC.md`, `FOLDER_STRUCTURE.md`.
 **Acceptance:** "Completeness", "Notifications", "Dashboard" pass.
+
+**Phase 6 acceptance:** Verified completeness weights/warnings (85-point fixture), level and live detail payload; task/document mutations refresh cached scores; low-score submit succeeds with warnings; reminder execution created 3 recipient notifications once and 0 on immediate rerun; notification list/count/read/read-all/delete and cross-user 404 isolation passed; manager dashboard returned organization handovers, task totals, overdue/upcoming tasks, missing-info alerts, and refreshed average scores. `/api/health` returned ok; all 52 backend JavaScript files passed `node --check`; `npm audit --omit=dev` reported zero vulnerabilities. — 2026-12-07
 
 ## Phase 7 — Admin + seed
 - [ ] Admin controller/routes; `seed/seed.js` per SEED_DATA.md
@@ -137,9 +141,11 @@
 | 2026-12-07 | Split lifecycle handlers into `handoverLifecycle.controller.js` | Keep controller files readable and within the project’s approximate 300-line guideline. |
 | 2026-12-07 | Add document-specific validation and shared safe file-path utilities to the documented structure | Upload/download and cascade deletion must share file path checks without duplicating path security logic. |
 | 2026-12-07 | Add `document_updated` as an Activity action | Document metadata/content changes need a distinct audit event. |
+| 2026-12-07 | Add optional `Notification.task` and `notification.validator.js` | Reminder deduplication needs a stable task reference, and notification API inputs need their own documented validation module. |
+| 2026-12-07 | Define dashboard collection sizes and a 7-day upcoming-deadline window | The dashboard contract names these collections but does not define item shapes or a date range; document a bounded, predictable response for the client. |
 
 ## Known Issues / Blockers
-- `GET /handovers/:id` still needs the live completeness payload, which is being implemented in Phase 6.
+- Frontend, seed/admin features, full local demo, and deployment instructions remain unfinished in their later phases.
 
 ## Session Log
-(Agent appends: date — what was done — what's next)
+- 2026-12-07 — Completed Phase 6 completeness, notifications, dashboard, and deadline reminders; verified with local MongoDB/API integration checks. Next: Phase 7 admin APIs and seed script.

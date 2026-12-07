@@ -5,6 +5,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const access = require('../services/access.service');
 const activityService = require('../services/activity.service');
 const notificationService = require('../services/notification.service');
+const completenessService = require('../services/completeness.service');
 
 async function findHandoverOrThrow(id) {
   const handover = await Handover.findById(id);
@@ -33,6 +34,8 @@ exports.submitHandover = asyncHandler(async (req, res) => {
   handover.submittedAt = new Date();
   handover.review = undefined;
   await handover.save();
+  const completeness = await completenessService.calculateCompleteness(handover._id);
+  handover.completenessScore = completeness.score;
   await notificationService.createNotification({
     user: handover.successor.user,
     type: 'handover_assigned',
@@ -51,7 +54,7 @@ exports.submitHandover = asyncHandler(async (req, res) => {
   return res.json({
     success: true,
     data: handover,
-    warnings: [],
+    warnings: completeness.score < 50 ? completeness.warnings : [],
     message: 'Handover submitted successfully.',
   });
 });
@@ -75,6 +78,8 @@ exports.reviewHandover = asyncHandler(async (req, res) => {
   };
   handover.acceptedAt = decision === 'accepted' ? new Date() : undefined;
   await handover.save();
+  const completeness = await completenessService.calculateCompleteness(handover._id);
+  handover.completenessScore = completeness.score;
   const notificationType = decision === 'accepted' ? 'handover_accepted' : 'handover_rejected';
   await notificationService.createNotification({
     user: handover.createdBy,
@@ -112,6 +117,8 @@ exports.completeHandover = asyncHandler(async (req, res) => {
   handover.status = 'completed';
   handover.completedAt = new Date();
   await handover.save();
+  const completeness = await completenessService.calculateCompleteness(handover._id);
+  handover.completenessScore = completeness.score;
   await activityService.logActivity({
     user: req.user._id,
     organization: handover.organization,

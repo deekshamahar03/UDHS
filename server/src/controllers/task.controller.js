@@ -7,6 +7,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const access = require('../services/access.service');
 const activityService = require('../services/activity.service');
 const notificationService = require('../services/notification.service');
+const completenessService = require('../services/completeness.service');
 
 const editableFields = ['title', 'description', 'priority', 'deadline', 'instructions'];
 
@@ -111,6 +112,7 @@ exports.createTask = asyncHandler(async (req, res) => {
     completedAt: status === 'Completed' ? new Date() : undefined,
   });
 
+  await completenessService.calculateCompleteness(handover._id);
   if (assignedTo) {
     await notificationService.createNotification({
       user: assignedTo,
@@ -119,6 +121,7 @@ exports.createTask = asyncHandler(async (req, res) => {
       message: `You were assigned "${task.title}" in ${handover.title}.`,
       link: `/handovers/${handover._id}`,
       handover: handover._id,
+      task: task._id,
     });
   }
   await activityService.logActivity({
@@ -178,6 +181,7 @@ exports.updateTask = asyncHandler(async (req, res) => {
   }
 
   await task.save();
+  await completenessService.calculateCompleteness(handover._id);
   if (task.assignedTo && String(task.assignedTo) !== oldAssignee) {
     await notificationService.createNotification({
       user: task.assignedTo,
@@ -186,6 +190,7 @@ exports.updateTask = asyncHandler(async (req, res) => {
       message: `You were assigned "${task.title}" in ${handover.title}.`,
       link: `/handovers/${handover._id}`,
       handover: handover._id,
+      task: task._id,
     });
   }
   await activityService.logActivity({
@@ -214,6 +219,7 @@ exports.deleteTask = asyncHandler(async (req, res) => {
   }
 
   await task.deleteOne();
+  await completenessService.calculateCompleteness(handover._id);
   await activityService.logActivity({
     user: req.user._id,
     organization: handover.organization,
