@@ -1,0 +1,125 @@
+# PROGRESS_TRACKER.md
+
+> The agent MUST update this file after every completed task. Format: `- [x] Task — YYYY-MM-DD — files touched — notes`.
+> Status legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked
+
+**Current phase:** Phase 1
+**Last updated:** 2026-12-07
+**Next action:** Build the backend foundation and verify MongoDB connection plus `/api/health`.
+
+## Phase overview
+| # | Phase | Status |
+|---|---|---|
+| 0 | Prerequisites & project scaffolding | ✅ |
+| 1 | Backend foundation (server, DB, middleware, utils) | 🟡 |
+| 2 | Authentication & users | ⬜ |
+| 3 | Organizations + Handover APIs | ⬜ |
+| 4 | Task APIs | ⬜ |
+| 5 | Document/Knowledge APIs + uploads | ⬜ |
+| 6 | Completeness engine, notifications, activities, dashboard, cron | ⬜ |
+| 7 | Admin APIs + seed script | ⬜ |
+| 8 | Frontend foundation (Vite, Tailwind, router, axios, auth context, UI kit) | ⬜ |
+| 9 | Landing page + Login/Register | ⬜ |
+| 10 | Dashboard layout + Dashboard page | ⬜ |
+| 11 | Handover pages (list, wizard create/edit, detail, review) | ⬜ |
+| 12 | Tasks, Knowledge Base, Notifications, Profile pages | ⬜ |
+| 13 | Admin panel pages | ⬜ |
+| 14 | Polish: responsive, states, accessibility, animations | ⬜ |
+| 15 | Full testing & bug fixing (TESTING.md) | ⬜ |
+| 16 | README, docs, deployment | ⬜ |
+| 17 | Stretch features (optional) | ⬜ |
+
+## Phase 0 — Scaffolding
+- [x] Verify Node/npm and check local MongoDB availability; project docs already live in the current root — 2026-12-07 — `PROGRESS_TRACKER.md`, `FOLDER_STRUCTURE.md` — Node v26.14.0, npm 11.21.3; MongoDB port 27017 accepts connections.
+- [x] Initialize Git and add `.gitignore`; retain the existing root `README.md` — 2026-12-07 — `.gitignore`, `README.md` — Git repository initialized; no existing README overwritten.
+- [x] Create `server/` and `client/` scaffolding per `FOLDER_STRUCTURE.md` — 2026-12-07 — `server/`, `client/` — Required source directories created; app files are added in their assigned phases.
+**Acceptance:** tree matches docs.
+
+## Phase 1 — Backend foundation
+- [ ] `npm init`, install deps (TECH_STACK.md), scripts, `.env.example`, `.env`
+- [ ] `config/env.js`, `config/db.js`
+- [ ] `utils/ApiError.js`, `asyncHandler.js`, `generateToken.js`, `constants.js`
+- [ ] `middleware/errorHandler.js`, `notFound.js`, `validate.js`
+- [ ] `app.js` (helmet, cors, json, sanitize, morgan, rate limit, `/api/health`), `server.js`
+**Acceptance:** server starts, Mongo connects, `/api/health` ok.
+
+## Phase 2 — Auth & users
+- [ ] Models: `User`, `Organization`
+- [ ] `middleware/auth.js`, `authorize.js`
+- [ ] Auth validators, controller, routes (register/login/me/profile/change-password/logout)
+- [ ] `user.routes` search, `organization.routes`
+**Acceptance:** TESTING.md "Auth" passes.
+
+## Phase 3 — Handovers
+- [ ] Models: `Handover`, `Activity`, `Notification` (needed by services)
+- [ ] `services/access.service.js`, `activity.service.js`, `notification.service.js`
+- [ ] Handover validators, controller (CRUD, submit, review, complete), routes
+**Acceptance:** TESTING.md "Handovers" passes.
+
+## Phase 4 — Tasks
+- [ ] Model `Task`; validators; controller; routes (`/handovers/:id/tasks`, `/tasks/:id`, `/tasks/my`)
+- [ ] Auto-complete handover logic
+**Acceptance:** "Tasks" passes.
+
+## Phase 5 — Documents
+- [ ] Model `Document`; `middleware/upload.js`; controller; routes; download endpoint; knowledge base list
+**Acceptance:** "Documents" passes.
+
+## Phase 6 — Intelligence
+- [ ] `completeness.service.js` (+ cache score on changes)
+- [ ] `/handovers/:id/completeness`, `/dashboard/stats`
+- [ ] `notification.routes/controller`; `jobs/deadlineReminder.job.js` started in server.js
+**Acceptance:** "Completeness", "Notifications", "Dashboard" pass.
+
+## Phase 7 — Admin + seed
+- [ ] Admin controller/routes; `seed/seed.js` per SEED_DATA.md
+**Acceptance:** `npm run seed` works; "Admin" passes. **Backend complete → commit.**
+
+## Phase 8 — Frontend foundation
+- [ ] Vite + Tailwind config (design tokens from UI_UX.md), Inter font
+- [ ] `api/axios.js` + all api files; `AuthContext`; route guards; `App.jsx` router
+- [ ] UI kit components (Button, Input, Card, Modal, Badge, ProgressBar, ScoreRing, Spinner, EmptyState, ConfirmDialog, Tabs, DataTable, Pagination, StatCard, Alert)
+- [ ] `DashboardLayout` (Sidebar, Topbar, NotificationBell)
+
+## Phase 9 — Landing + auth pages
+- [ ] Landing sections; Login; Register; redirect logic
+
+## Phase 10 — Dashboard
+- [ ] StatCards, charts, alerts, activities, deadlines wired to `/dashboard/stats`
+
+## Phase 11 — Handover pages
+- [ ] List; Wizard create/edit with live completeness; Detail with tabs; review modal; submit/delete
+
+## Phase 12 — Other user pages
+- [ ] My Tasks; Knowledge Base; Notifications; Profile; 404
+
+## Phase 13 — Admin pages
+- [ ] Overview; Users (CRUD, roles); Handovers; Activity
+
+## Phase 14 — Polish
+- [ ] Responsive check 375/768/1280; skeletons; toasts; a11y; animations
+
+## Phase 15 — Testing
+- [ ] Run full TESTING.md and E2E script; fix all bugs
+
+## Phase 16 — Docs & deploy
+- [ ] README with screenshots; deploy per SETUP_AND_DEPLOYMENT.md
+
+## Phase 17 — Stretch (only if all above ✅)
+- [ ] 30/60/90-day follow-ups · [ ] Q&A thread · [ ] PDF export · [ ] Email notifications
+
+---
+**Phase 0 acceptance:** The current root contains the project documentation and Git repository; backend and frontend scaffold directories match the documented layout. — 2026-12-07
+
+## Decisions Log
+| Date | Decision | Reason |
+|---|---|---|
+| — | Use `bcryptjs` instead of `bcrypt` | Avoid native build errors on Windows |
+| — | Tailwind v3.4 | Simpler setup than v4 for beginners |
+| 2026-12-07 | Use the current project folder as the root instead of creating a nested `udhs/` folder | Project documents are already in the current folder and the user explicitly requested no nested duplicate. |
+
+## Known Issues / Blockers
+(none yet)
+
+## Session Log
+(Agent appends: date — what was done — what's next)
