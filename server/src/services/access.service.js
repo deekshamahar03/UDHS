@@ -39,4 +39,17 @@ function canComplete(user, handover) {
     || managesOrganization(user, handover);
 }
 
-module.exports = { canView, canEdit, canDelete, canReview, canComplete };
+function canManageTasks(user, handover) {
+  return user.role === 'admin'
+    || sameId(user._id, handover.createdBy)
+    || managesOrganization(user, handover);
+}
+
+module.exports = {
+  canView,
+  canEdit,
+  canDelete,
+  canReview,
+  canComplete,
+  canManageTasks,
+};

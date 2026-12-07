@@ -4,6 +4,7 @@ const Organization = require('../models/Organization');
 const User = require('../models/User');
 const Notification = require('../models/Notification');
 const Activity = require('../models/Activity');
+const Task = require('../models/Task');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 const access = require('../services/access.service');
@@ -192,7 +193,35 @@ exports.getHandover = asyncHandler(async (req, res) => {
     { path: 'successor.user', select: 'name email designation' },
     { path: 'review.reviewedBy', select: 'name email' },
   ]);
-  return res.json({ success: true, data: handover });
+  const [taskSummary] = await Task.aggregate([
+    { $match: { handover: handover._id } },
+    {
+      $group: {
+        _id: null,
+        total: { $sum: 1 },
+        completed: { $sum: { $cond: [{ $eq: ['$status', 'Completed'] }, 1, 0] } },
+        pending: { $sum: { $cond: [{ $eq: ['$status', 'Pending'] }, 1, 0] } },
+        inProgress: { $sum: { $cond: [{ $eq: ['$status', 'In Progress'] }, 1, 0] } },
+      },
+    },
+  ]);
+  const tasks = taskSummary
+    ? {
+      total: taskSummary.total,
+      completed: taskSummary.completed,
+      pending: taskSummary.pending,
+      inProgress: taskSummary.inProgress,
+    }
+    : { total: 0, completed: 0, pending: 0, inProgress: 0 };
+  const data = handover.toObject();
+  data.tasks = tasks;
+  data.documents = [];
+  data.taskProgress = {
+    total: tasks.total,
+    completed: tasks.completed,
+    percentage: tasks.total ? Math.round((tasks.completed / tasks.total) * 100) : 0,
+  };
+  return res.json({ success: true, data });
 });
 
 exports.updateHandover = asyncHandler(async (req, res) => {

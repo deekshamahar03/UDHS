@@ -3,9 +3,9 @@
 > The agent MUST update this file after every completed task. Format: `- [x] Task — YYYY-MM-DD — files touched — notes`.
 > Status legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked
 
-**Current phase:** Phase 4
+**Current phase:** Phase 5
 **Last updated:** 2026-12-07
-**Next action:** Implement task model, validation, access-aware task APIs, notifications, and handover completion rules.
+**Next action:** Implement document/procedure/link storage, secure file upload/download, knowledge-base listing, and cleanup.
 
 ## Phase overview
 | # | Phase | Status |
@@ -14,8 +14,8 @@
 | 1 | Backend foundation (server, DB, middleware, utils) | ✅ |
 | 2 | Authentication & users | ✅ |
 | 3 | Organizations + Handover APIs | ✅ |
-| 4 | Task APIs | 🟡 |
-| 5 | Document/Knowledge APIs + uploads | ⬜ |
+| 4 | Task APIs | ✅ |
+| 5 | Document/Knowledge APIs + uploads | 🟡 |
 | 6 | Completeness engine, notifications, activities, dashboard, cron | ⬜ |
 | 7 | Admin APIs + seed script | ⬜ |
 | 8 | Frontend foundation (Vite, Tailwind, router, axios, auth context, UI kit) | ⬜ |
@@ -64,9 +64,11 @@
 **Phase 3 acceptance:** Tested draft creation/listing, access isolation, missing-successor submission failure, submit notification, non-successor review denial, rejection comment requirement, reject/edit/resubmit/accept/complete transitions, and Activity records. All 35 backend source files pass `node --check`; npm audit is clean. — 2026-12-07
 
 ## Phase 4 — Tasks
-- [ ] Model `Task`; validators; controller; routes (`/handovers/:id/tasks`, `/tasks/:id`, `/tasks/my`)
-- [ ] Auto-complete handover logic
+- [x] Model `Task`; validators; controller; routes (`/handovers/:id/tasks`, `/tasks/:id`, `/tasks/my`) — 2026-12-07 — `server/src/models/Task.js`, `server/src/validators/task.validator.js`, `server/src/controllers/task.controller.js`, `server/src/routes/task.routes.js`, `server/src/routes/handover.routes.js`, `server/src/routes/index.js` — Role-aware task APIs and assignee search fields.
+- [x] Auto-complete handover logic — 2026-12-07 — `server/src/controllers/task.controller.js`, `server/src/services/access.service.js`, `server/src/controllers/handover.controller.js` — Sets completion date after the last open task is completed.
 **Acceptance:** "Tasks" passes.
+
+**Phase 4 acceptance:** Verified task create/list/filter, handover visibility, assignee-only status updates, completedAt set/cleared, deadline reminder reset, task assignment notifications, and automatic handover completion. All 39 backend source files pass `node --check`; npm audit is clean. — 2026-12-07
 
 ## Phase 5 — Documents
 - [ ] Model `Document`; `middleware/upload.js`; controller; routes; download endpoint; knowledge base list
@@ -132,7 +134,7 @@
 | 2026-12-07 | Split lifecycle handlers into `handoverLifecycle.controller.js` | Keep controller files readable and within the project’s approximate 300-line guideline. |
 
 ## Known Issues / Blockers
-- `GET /handovers/:id` still needs the task summary, documents, task progress, and live completeness payload; integrate these as Task/Document/Completeness phases are completed.
+- `GET /handovers/:id` still needs its document list and live completeness payload; integrate those in Phases 5 and 6.
 
 ## Session Log
 (Agent appends: date — what was done — what's next)
